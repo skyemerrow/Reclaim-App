@@ -1,3 +1,6 @@
+CREATE DATABASE visitrhodeisland;
+USE DATABASE visitrhodeisland;
+
 CREATE TABLE events 
 (id INT AUTO_INCREMENT PRIMARY KEY, 
 source VARCHAR(255), 
