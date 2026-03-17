@@ -86,6 +86,6 @@ if __name__ == "__main__":
 
     print(f"Found {len(events)} events\n")
     #change password
-    insert_to_database(events=events, password="2611", host="localhost", user="root", database="visitrhodeisland")
+    insert_to_database(events=events, password="1234", host="localhost", user="root", database="visitrhodeisland")
     # for e in events[:10]:
     #     print(e)
