@@ -2,11 +2,14 @@ import requests
 import json
 from datetime import datetime, timedelta
 from typing import List, Dict
+from mysql_connector import insert_to_database
+from fetch_token import fetch_token
+
 
 BASE_URL = "https://www.visitrhodeisland.com"
 API_URL = f"{BASE_URL}/includes/rest_v2/plugins_events_events_by_date/find/"
 
-TOKEN = "b698962576d4a30f602a1703d7fb931e"
+TOKEN = fetch_token()
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0",
@@ -82,6 +85,7 @@ if __name__ == "__main__":
     events = fetch_visitrhodeisland_events(days_ahead=7)
 
     print(f"Found {len(events)} events\n")
-
-    for e in events[:10]:
-        print(e)
+    #change password
+    insert_to_database(events=events, password="1234", host="localhost", user="root", database="visitrhodeisland")
+    # for e in events[:10]:
+    #     print(e)
